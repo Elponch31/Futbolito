@@ -31,7 +31,7 @@ fun GameScreen(accelX: Float, accelY: Float) {
 
     Box(modifier = Modifier.fillMaxSize()) {
 
-        // 🔥 MARCADOR
+
         Column(
             modifier = Modifier
                 .align(Alignment.CenterStart)
@@ -44,7 +44,7 @@ fun GameScreen(accelX: Float, accelY: Float) {
             Text("↓ $scoreBottom", color = Color.Cyan)
         }
 
-        // 🔥 MOVIMIENTO
+
         LaunchedEffect(accelX, accelY) {
             while (true) {
                 velocityX += -accelX * 0.7f
@@ -65,32 +65,31 @@ fun GameScreen(accelX: Float, accelY: Float) {
             val width = size.width
             val height = size.height
 
-            // 🥅 SOLO HUECO CENTRAL (porterías)
+
             val goalTop = Rect(width / 2 - 80, 0f, width / 2 + 80, 60f)
             val goalBottom = Rect(width / 2 - 80, height - 60f, width / 2 + 80, height)
 
             val walls = listOf(
 
-                // 🔥 BORDE SUPERIOR COMPLETO con hueco
+
                 Wall(0f, 0f, width/2 - 80, 40f),
                 Wall(width/2 + 80, 0f, width, 40f),
 
-                // 🔥 BORDE INFERIOR COMPLETO con hueco
+
                 Wall(0f, height - 40f, width/2 - 80, height),
                 Wall(width/2 + 80, height - 40f, width, height),
 
-                // 🔥 BORDES LATERALES
                 Wall(0f, 0f, 40f, height),
                 Wall(width - 40f, 0f, width, height),
 
-                // 🔥 PAREDES PORTERÍA (tipo túnel)
+
                 Wall(width/2 - 80, 0f, width/2 - 60, 120f),
                 Wall(width/2 + 60, 0f, width/2 + 80, 120f),
 
                 Wall(width/2 - 80, height - 120f, width/2 - 60, height),
                 Wall(width/2 + 60, height - 120f, width/2 + 80, height),
 
-                // 🔥 LABERINTO
+
                 Wall(100f, 200f, width - 100f, 220f),
                 Wall(100f, height - 220f, width - 100f, height - 200f),
 
@@ -100,20 +99,20 @@ fun GameScreen(accelX: Float, accelY: Float) {
                 Wall(200f, 400f, 220f, 700f),
                 Wall(width - 220f, 400f, width - 200f, 700f),
 
-                // Cruz central
+
                 Wall(width/2 - 10, height/2 - 250, width/2 + 10, height/2 + 250),
                 Wall(width/2 - 250, height/2 - 10, width/2 + 250, height/2 + 10),
 
-                // Zona superior
+
                 Wall(100f, 300f, width - 100f, 320f),
                 Wall(200f, 400f, 220f, 650f),
                 Wall(width - 220f, 400f, width - 200f, 650f),
 
-                // Obstáculos extra
+
                 Wall(300f, 500f, 500f, 520f),
                 Wall(width - 500f, 500f, width - 300f, 520f),
 
-                // Zona media
+
                 Wall(100f, height/2 - 350, 300f, height/2 - 330),
                 Wall(width - 300f, height/2 - 350, width - 100f, height/2 - 330),
 
@@ -123,14 +122,14 @@ fun GameScreen(accelX: Float, accelY: Float) {
                 Wall(250f, height/2 + 150, 270f, height/2 + 350),
                 Wall(width - 270f, height/2 + 150, width - 250f, height/2 + 350),
 
-                // Zona inferior
+
                 Wall(200f, height - 650f, 220f, height - 400f),
                 Wall(width - 220f, height - 650f, width - 200f, height - 400f),
 
                 Wall(300f, height - 500f, 500f, height - 480f),
                 Wall(width - 500f, height - 500f, width - 300f, height - 480f),
 
-                // Extras
+
                 Wall(150f, height/2 + 250, width - 150f, height/2 + 270),
                 Wall(150f, height/2 - 270, width - 150f, height/2 - 250),
 
@@ -140,9 +139,9 @@ fun GameScreen(accelX: Float, accelY: Float) {
 
                 )
 
-            // 🔥 MOVIMIENTO + COLISIÓN REAL
 
-            // eje X
+
+
             ballX += velocityX
             for (w in walls) {
                 if (ballX + radius > w.left &&
@@ -156,7 +155,7 @@ fun GameScreen(accelX: Float, accelY: Float) {
                 }
             }
 
-            // eje Y
+
             ballY += velocityY
             for (w in walls) {
                 if (ballX + radius > w.left &&
@@ -170,7 +169,7 @@ fun GameScreen(accelX: Float, accelY: Float) {
                 }
             }
 
-            // ⚽ GOLES
+
             if (goalTop.contains(Offset(ballX, ballY))) {
                 scoreBottom++
                 ballX = width / 2
@@ -187,7 +186,6 @@ fun GameScreen(accelX: Float, accelY: Float) {
                 velocityY = 0f
             }
 
-            // 🎨 DIBUJO
             drawRect(Color(0xFF2E7D32))
 
             drawRect(Color.Red, goalTop.topLeft, goalTop.size)
